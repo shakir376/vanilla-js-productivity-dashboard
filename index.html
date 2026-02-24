@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productivity Dashboard</title>
+  <!-- Google Font (no JS libraries) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="branding">
+        <h1 class="app-title">My Productivity Hub</h1>
+        <p class="app-subtitle">Stay focused, stay organized, one day at a time.</p>
+      </div>
+      <div class="header-right">
+        <div class="quote-wrapper">
+          <span class="quote-label">Motivation:</span>
+          <span id="quote" class="quote-text"></span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-text">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Timer Card -->
+      <section class="card" id="timerCard">
+        <div class="card-header">
+          <h2>Focus Timer</h2>
+          <p class="card-subtitle">Pomodoro-style sessions</p>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-controls">
+          <button id="startTimer" class="btn primary">Start</button>
+          <button id="pauseTimer" class="btn">Pause</button>
+          <button id="resetTimer" class="btn ghost">Reset</button>
+        </div>
+        <div class="timer-settings">
+          <label for="timerMinutes">Duration (minutes)</label>
+          <input type="number" id="timerMinutes" min="1" max="120" value="25" />
+          <label class="inline-checkbox">
+            <input type="checkbox" id="soundToggle" checked />
+            <span>Play sound when finished</span>
+          </label>
+        </div>
+        <p class="hint">Tip: Use 25 minutes of deep focus, then take a 5-minute break.</p>
+      </section>
+
+      <!-- To-Do Card -->
+      <section class="card" id="todoCard">
+        <div class="card-header">
+          <h2>Tasks</h2>
+          <p class="card-subtitle">Capture and complete your priorities</p>
+        </div>
+        <form id="todoForm" class="todo-form">
+          <input type="text" id="todoInput" placeholder="Add a new task..." autocomplete="off" />
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+        <div class="todo-progress">
+          <span id="taskStats">0 completed / 0 total</span>
+        </div>
+        <ul id="todoList" class="todo-list"></ul>
+      </section>
+
+      <!-- Calendar Card -->
+      <section class="card" id="calendarCard">
+        <div class="card-header calendar-header">
+          <div>
+            <h2>Schedule</h2>
+            <p class="card-subtitle">Plan your important days</p>
+          </div>
+          <div class="calendar-nav">
+            <button id="prevMonth" class="icon-btn" aria-label="Previous month">&#8249;</button>
+            <div id="currentMonth" class="month-label"></div>
+            <button id="nextMonth" class="icon-btn" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+
+        <div class="calendar">
+          <div class="calendar-weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
+          <div id="calendarDays" class="calendar-days"></div>
+        </div>
+        <p class="hint">Click a date to add or edit a note. Dates with notes are highlighted.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Built with focus and simplicity • Vanilla JS only</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+

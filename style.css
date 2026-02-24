@@ -1,0 +1,635 @@
+/* ========== Root & Theme ========== */
+:root {
+  --bg: #f5f7fb;
+  --bg-elevated: #ffffff;
+  --bg-elevated-soft: #f0f3ff;
+  --border: #e0e4f2;
+  --text: #1f2430;
+  --text-soft: #59627a;
+  --accent: #6c5ce7;
+  --accent-soft: rgba(108, 92, 231, 0.08);
+  --accent-strong: #5846d9;
+  --danger: #ff7675;
+  --muted: #c2c7d6;
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --transition-fast: 0.18s ease-out;
+  --transition-med: 0.25s ease-out;
+}
+
+.dark {
+  --bg: #020617;
+  --bg-elevated: #020817;
+  --bg-elevated-soft: #020617;
+  --border: rgba(148, 163, 184, 0.25);
+  --text: #e5e7eb;
+  --text-soft: #9ca3af;
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.12);
+  --accent-strong: #6366f1;
+  --danger: #fb7185;
+  --muted: #4b5563;
+  --shadow-soft: 0 18px 55px rgba(15, 23, 42, 0.9);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #eef2ff 0, var(--bg) 45%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: radial-gradient(circle at top left, #020617 0, #020617 50%, #020617 100%);
+}
+
+/* Overall App Layout */
+.app {
+  max-width: 1120px;
+  margin: 24px auto;
+  padding: 0 16px 32px;
+}
+
+@media (min-width: 768px) {
+  .app {
+    margin-top: 32px;
+  }
+}
+
+/* ========== Header ========== */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.branding {
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  letter-spacing: 0.02em;
+}
+
+.app-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.quote-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated-soft);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+  max-width: min(560px, 80vw);
+}
+
+.quote-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.quote-text {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  overflow: visible;
+  text-overflow: initial;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .quote-wrapper {
+    max-width: 100%;
+  }
+}
+
+/* Theme toggle */
+.theme-toggle {
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background: var(--accent-soft);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+  transform: translateY(-1px);
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.theme-icon {
+  font-size: 1rem;
+}
+
+.theme-text {
+  font-weight: 500;
+}
+
+/* ========== Grid Layout ========== */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  }
+
+  #timerCard {
+    grid-column: span 1;
+  }
+
+  #todoCard {
+    grid-column: span 1;
+  }
+
+  #calendarCard {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ========== Card ========== */
+.card {
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.85) 0, var(--bg-elevated) 52%);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .card {
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.6) 0, #020617 50%);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.18), transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-med);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* ========== Buttons ========== */
+.btn {
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent) 0, var(--accent-strong) 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(88, 70, 217, 0.55);
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.icon-btn {
+  border-radius: 999px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text-soft);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: rgba(129, 140, 248, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+}
+
+.icon-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ========== Inputs ========== */
+input[type="text"],
+input[type="number"] {
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  min-width: 0;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.dark input[type="text"],
+.dark input[type="number"] {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: rgba(129, 140, 248, 0.8);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.5);
+  transform: translateY(-0.5px);
+}
+
+.inline-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+.inline-checkbox input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent-strong);
+}
+
+/* ========== Timer ========== */
+.timer-display {
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  padding: 10px 0 6px;
+  color: var(--accent-strong);
+}
+
+.dark .timer-display {
+  color: #e5e7eb;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.timer-settings {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.timer-settings label {
+  font-size: 0.82rem;
+}
+
+.timer-settings input[type="number"] {
+  width: 70px;
+}
+
+/* ========== Todo List ========== */
+.todo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-progress {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  margin-top: 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.dark .todo-item {
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.todo-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  border-color: rgba(129, 140, 248, 0.8);
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.todo-item label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.todo-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-strong);
+}
+
+.todo-text {
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+.todo-delete {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 4px;
+  border-radius: 999px;
+  transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.todo-delete:hover {
+  color: var(--danger);
+  background: rgba(248, 113, 113, 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.todo-delete:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ========== Calendar ========== */
+.calendar-header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.month-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.dark .calendar-nav {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.calendar {
+  border-radius: var(--radius-md);
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.dark .calendar {
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-weekdays div {
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 4px 0;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 0.86rem;
+  text-align: center;
+  padding: 4px 2px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: var(--text);
+  background: transparent;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.calendar-day.empty {
+  cursor: default;
+  pointer-events: none;
+}
+
+.calendar-day:hover:not(.empty) {
+  background: var(--accent-soft);
+  border-color: rgba(129, 140, 248, 0.7);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  transform: translateY(-1px);
+}
+
+.calendar-day.today {
+  border-color: var(--accent-strong);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.6);
+}
+
+.day-number {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.day-note {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  line-height: 1.15;
+  max-height: 2.3em; /* about two lines */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  padding: 0 2px;
+  color: var(--text-soft);
+}
+
+/* ========== Footer ========== */
+.app-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* ========== Scrollbar Tweaks ========== */
+.todo-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.6);
+  border-radius: 999px;
+}
+
